@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "hooks": [
+    {
+      "name": "Booking rules changed",
+      "description": "When the booking rules change, check that the README and the steering file still describe them.",
+      "trigger": "PostFileSave",
+      "matcher": "Rules[\\\\/].*\\.cs$",
+      "action": {
+        "type": "agent",
+        "prompt": "A file with booking rules was saved. Compare the rules in src/RoomBook.Core/Rules/BookingRules.cs with the rule list in README.md and in .kiro/steering/product.md. List every difference. Do not change any file."
+      }
+    }
+  ]
+}
