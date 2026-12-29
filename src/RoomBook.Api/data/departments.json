@@ -1,0 +1,6 @@
+[
+  { "id": "eng", "name": "Engineering", "floor": 2 },
+  { "id": "fin", "name": "Finance", "floor": 3 },
+  { "id": "ops", "name": "Operations", "floor": 1 },
+  { "id": "hr", "name": "Human Resources", "floor": 3 }
+]

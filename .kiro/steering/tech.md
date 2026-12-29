@@ -2,27 +2,37 @@
 
 ## Runtime & language
 
-- .NET 9, C# with nullable reference types enabled and implicit usings enabled.
+- .NET 9, C# with nullable reference types enabled and implicit usings.
 
-## Frameworks & libraries
+## Projects
 
-- **ASP.NET Core** (minimal hosting, attribute-routing controllers) — HTTP API layer.
-- **xUnit** — unit test framework.
-- **coverlet** — code coverage collection.
+| Project | SDK |
+|---|---|
+| `RoomBook.Core` | `Microsoft.NET.Sdk` (class library) |
+| `RoomBook.Api` | `Microsoft.NET.Sdk.Web` (ASP.NET Core minimal hosting, controller-based routing) |
+| `RoomBook.Tests` | `Microsoft.NET.Sdk` (test project) |
 
-## Persistence
+## Key libraries
 
-- JSON files (`data/rooms.json`, `data/bookings.json`) read and written at runtime via repository classes. No database.
+- **ASP.NET Core** – HTTP layer, middleware pipeline, `IOptions<T>` configuration.
+- **xUnit 2.4** – unit test framework (`[Fact]`, `[Theory]`, `[InlineData]`).
+- **coverlet** – code coverage collection.
+- No ORM, no external database — all persistence is flat JSON files via custom repository classes.
+
+## Storage
+
+Each repository reads and writes a single JSON file in `src/RoomBook.Api/data/`. The path is resolved at startup from `appsettings.json` (`RoomBook:DataFolder`).
 
 ## Common commands
 
 ```bash
-# Build the solution
-dotnet build
-
-# Run all tests
-dotnet test
-
-# Run the API (default port defined in Properties/launchSettings.json)
-dotnet run --project src/RoomBook.Api
+dotnet build          # build all projects
+dotnet test           # run all tests
+dotnet run --project src/RoomBook.Api   # start the API (default port in launchSettings)
 ```
+
+## Configuration
+
+`appsettings.json` → section `RoomBook`:
+- `DataFolder` – relative path to the JSON data files (default `data`).
+- `MaxAuditEntries` – how many audit entries to return (default `100`).

@@ -1,46 +1,35 @@
 # Project Structure
 
 ```
-RoomBook.sln
-src/
-  RoomBook.Core/           # Domain logic — no ASP.NET dependency
-    Models/
-      Room.cs              # record Room(Id, Name, Capacity, Floor)
-      Booking.cs           # record Booking(Id, RoomId, BookedBy, Start, End, Title)
-    Rules/
-      BookingRules.cs      # Static validation logic (times, slots, duration)
-    Services/
-      BookingService.cs    # Orchestrates booking, cancellation, and free-room queries
-      BookingResult.cs     # Result type returned by BookingService methods
-    Storage/
-      IRoomRepository.cs   # Interface: GetAll, Find
-      IBookingRepository.cs# Interface: GetAll, Find, Add, Remove
-      JsonRoomRepository.cs
-      JsonBookingRepository.cs
-
-  RoomBook.Api/            # ASP.NET Core web host
-    Controllers/
-      RoomsController.cs   # GET /api/rooms, GET /api/rooms/free
-      BookingsController.cs# GET/POST /api/bookings, DELETE /api/bookings/{id}
-    data/
-      rooms.json           # Seed data for rooms (copied to output)
-      bookings.json        # Persisted bookings (copied to output)
-    Program.cs             # Minimal host setup, DI wiring
-    appsettings.json
-
-tests/
-  RoomBook.Tests/
-    BookingServiceTests.cs # xUnit tests for BookingService using in-memory fakes
-    GlobalUsings.cs
-
-.kiro/
-  steering/                # AI assistant context files
+roombook-v2/
+├── RoomBook.sln
+├── src/
+│   ├── RoomBook.Core/          # Domain logic – no HTTP, no ASP.NET dependency
+│   │   ├── Models/             # Plain record/class types (Booking, Room, Employee, …)
+│   │   ├── Rules/              # Static rule validators (BookingRules, RecurrenceRules)
+│   │   ├── Services/           # Domain services (BookingService, RecurringBookingService,
+│   │   │                       #   EquipmentService, EmployeeDirectory, UsageReportService)
+│   │   └── Storage/            # Repository interfaces (I*Repository, IAuditLog) +
+│   │                           #   JSON implementations (Json*Repository, JsonListFile)
+│   └── RoomBook.Api/           # ASP.NET Core host
+│       ├── Program.cs          # DI wiring and app startup
+│       ├── appsettings.json    # Runtime config (DataFolder, MaxAuditEntries)
+│       ├── Controllers/        # HTTP controllers (one per domain area)
+│       ├── Middleware/         # ErrorHandlingMiddleware, RequestLoggingMiddleware
+│       ├── Options/            # RoomBookOptions (typed config binding)
+│       └── data/               # JSON data files (rooms.json, bookings.json, …)
+└── tests/
+    └── RoomBook.Tests/
+        ├── *ServiceTests.cs    # One test class per service
+        ├── TestDoubles.cs      # Shared in-memory repository fakes (Memory* classes)
+        └── GlobalUsings.cs     # Project-wide using directives
 ```
 
 ## Architectural conventions
 
-- `RoomBook.Core` has no reference to ASP.NET Core. All business logic lives here.
-- Repositories are injected as interfaces; concrete JSON implementations are registered as singletons in `Program.cs`.
-- `BookingService` accepts an optional `Func<DateTime> now` parameter to allow time-controlled testing.
-- Tests use private `FakeRooms` and `FakeBookings` inner classes — no mocking framework.
-- Controllers are thin: they call `BookingService`, then map `BookingResult.Success` to `Ok`/`NoContent` or `BadRequest(error)`.
+- **Core has no dependency on the API.** The API project references Core; Core references nothing else.
+- **Interfaces in Storage, implementations alongside them.** Each `I*Repository` interface lives next to its `Json*Repository` implementation in `RoomBook.Core/Storage/`.
+- **Services take repositories by interface.** This makes them testable without the filesystem; tests inject in-memory fakes from `TestDoubles.cs`.
+- **Rules are pure static methods.** `BookingRules.Validate` and `RecurrenceRules` carry no state and return a string error or null.
+- **Result objects instead of exceptions.** `BookingResult` and `RecurringResult` carry a `Success` flag and optional payload or error message.
+- **All services registered as singletons.** JSON repositories load from disk on first use; in-memory state is held for the lifetime of the process.

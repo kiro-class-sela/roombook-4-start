@@ -1,0 +1,12 @@
+[
+  { "roomId": "oak", "equipmentId": "whiteboard", "quantity": 1 },
+  { "roomId": "pine", "equipmentId": "screen", "quantity": 1 },
+  { "roomId": "pine", "equipmentId": "whiteboard", "quantity": 1 },
+  { "roomId": "cedar", "equipmentId": "screen", "quantity": 1 },
+  { "roomId": "cedar", "equipmentId": "camera", "quantity": 1 },
+  { "roomId": "olive", "equipmentId": "projector", "quantity": 1 },
+  { "roomId": "olive", "equipmentId": "speaker", "quantity": 2 },
+  { "roomId": "carob", "equipmentId": "projector", "quantity": 2 },
+  { "roomId": "carob", "equipmentId": "camera", "quantity": 1 },
+  { "roomId": "carob", "equipmentId": "speaker", "quantity": 2 }
+]

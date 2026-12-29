@@ -1,0 +1,8 @@
+[
+  { "id": "dana.levi", "fullName": "Dana Levi", "email": "dana.levi@roombook.example", "departmentId": "eng" },
+  { "id": "yoav.katz", "fullName": "Yoav Katz", "email": "yoav.katz@roombook.example", "departmentId": "eng" },
+  { "id": "noa.barak", "fullName": "Noa Barak", "email": "noa.barak@roombook.example", "departmentId": "fin" },
+  { "id": "tamar.shalev", "fullName": "Tamar Shalev", "email": "tamar.shalev@roombook.example", "departmentId": "ops" },
+  { "id": "omer.dahan", "fullName": "Omer Dahan", "email": "omer.dahan@roombook.example", "departmentId": "ops" },
+  { "id": "shira.golan", "fullName": "Shira Golan", "email": "shira.golan@roombook.example", "departmentId": "hr" }
+]

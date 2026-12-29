@@ -38,6 +38,18 @@ It is the sample project of the Kiro workshop. You do not need to run it. You wo
 | `POST /api/bookings` | Book a room |
 | `DELETE /api/bookings/{id}?requestedBy=` | Cancel a booking |
 
+## More than bookings
+
+| Area | Where | What it does |
+|---|---|---|
+| Weekly series | `RecurringBookingService`, `RecurrenceRules` | Books the same room every week. Every meeting follows the booking rules. |
+| Equipment | `EquipmentService` | Which room has a projector, a screen or a camera. |
+| Employees | `EmployeeDirectory` | Employees and departments, from the HR export. Read only. |
+| Reports | `UsageReportService` | Booked hours and occupancy of every room. |
+| Audit | `IAuditLog` | Who changed equipment or created a series. |
+
+More endpoints: `/api/series`, `/api/equipment`, `/api/rooms/{id}/equipment`, `/api/employees/{id}`, `/api/departments`, `/api/reports/usage`, `/api/reports/audit`, `/api/health`.
+
 ## For developers
 
 The project targets .NET 9.

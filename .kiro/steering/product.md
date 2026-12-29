@@ -1,18 +1,23 @@
-# Product: RoomBook
+# Product
 
-RoomBook is a small HTTP API for booking meeting rooms in a single office building.
+RoomBook is a small HTTP service for booking meeting rooms in a single office building.
 
 ## Core capabilities
 
-- List all rooms, or query rooms that are free for a given time range and minimum capacity.
-- Book a room for a named person with a start time, end time, and title.
-- Cancel a booking (only by the person who made it, and only before it starts).
+- List all rooms; find rooms free in a given time range (with optional minimum capacity).
+- Book a room for a named person with a title, start time, and end time.
+- Cancel a booking (owner only, before it starts).
+- Weekly recurring series: book the same room every week under one series.
+- Equipment catalog: track which rooms have projectors, screens, cameras, etc.
+- Employee and department directory (read-only, from HR export).
+- Usage reports: booked hours and occupancy per room.
+- Audit log: records equipment changes and series creation.
 
-## Booking rules
+## Booking rules (enforced in `BookingRules.cs`)
 
-- Rooms are bookable between 08:00 and 18:00.
-- Start and end times must land on 30-minute slots (e.g. 09:00, 09:30).
-- A booking must start and end on the same day.
-- Maximum booking duration is 4 hours.
-- Two bookings for the same room cannot overlap.
-- Only the original booker can cancel, and only before the booking starts.
+- Hours: 08:00–18:00 only.
+- Slots: start and end must be on 30-minute boundaries.
+- Max duration: 4 hours.
+- Same-day: start and end on the same calendar day.
+- No overlap: a room cannot have two bookings at the same time.
+- Cancellation: only the original booker can cancel, and only before the booking starts.

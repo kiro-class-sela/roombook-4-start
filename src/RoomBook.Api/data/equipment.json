@@ -1,0 +1,7 @@
+[
+  { "id": "projector", "name": "Projector" },
+  { "id": "screen", "name": "Wall screen" },
+  { "id": "whiteboard", "name": "Whiteboard" },
+  { "id": "camera", "name": "Conference camera" },
+  { "id": "speaker", "name": "Speakerphone" }
+]

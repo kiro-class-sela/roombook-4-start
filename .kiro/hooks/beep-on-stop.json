@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Beep on agent stop",
+      "trigger": "Stop",
+      "description": "Plays a beep sound when the agent finishes working on a request",
+      "action": {
+        "type": "command",
+        "command": "powershell -Command \"[console]::beep(800, 400)\""
+      }
+    },
+    {
+      "name": "Beep on permission request",
+      "trigger": "PermissionRequest",
+      "description": "Plays a lower beep sound when the agent asks for permission",
+      "action": {
+        "type": "command",
+        "command": "powershell -Command \"[console]::beep(400, 400)\""
+      }
+    }
+  ]
+}
